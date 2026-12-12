@@ -1,0 +1,16 @@
+[package]
+name = "aim_assist"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Pinned to the exact source of Horizon Android 0.7.8 (tag v0.7.8, commit 68a2c4d).
+horizon-mod-sdk = { git = "https://github.com/Vasysik/horizon-android", rev = "68a2c4dd1b9a9e511ad3758a79ab772b6f9e5b29" }
+
+[profile.release]
+opt-level = "s"
+lto = true

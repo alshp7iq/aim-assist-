@@ -1,0 +1,33 @@
+name: Build mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      # The packer from the exact source of Horizon Android 0.7.8.
+      - name: Install cargo-horizon-mod
+        run: >
+          cargo install --locked cargo-horizon-mod
+          --git https://github.com/Vasysik/horizon-android
+          --rev 68a2c4dd1b9a9e511ad3758a79ab772b6f9e5b29
+
+      - name: Build the .hmod
+        run: cargo horizon-mod build
+
+      - name: Check the package
+        run: cargo horizon-mod check target/horizon-mod/aim_assist.hmod
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aim_assist-hmod
+          path: target/horizon-mod/aim_assist.hmod

@@ -1,0 +1,9 @@
+id = "aim_assist"
+name = "Aim Assist"
+version = "0.1.0"
+description = "Turns your view toward the nearest other player using the game's own /rotate command. Needs commands allowed (a LAN world you host with cheats on, or single player with cheats)."
+authors = ["you"]
+api = "0.1"
+side = "client"
+capabilities = ["command", "chat", "input", "ui", "storage"]
+experimental = ["input", "ui"]
